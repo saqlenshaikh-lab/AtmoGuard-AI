@@ -1,0 +1,76 @@
+{
+  "raw_rows": 13217,
+  "clean_rows": 13152,
+  "regions_count": 6,
+  "date_range": {
+    "start": "2019-01-01",
+    "end": "2024-12-31"
+  },
+  "region_string_fixes": 199,
+  "mixed_date_formats_standardized": 158,
+  "invalid_dates_dropped": 0,
+  "duplicates_removed": 65,
+  "negative_drift_values_repaired": 207,
+  "upper_bound_glitches_repaired": 91,
+  "pm10_pm25_consistency_fixes": 19,
+  "raw_missing_cells": 2835,
+  "cells_imputed_total": 3118,
+  "remaining_missing_cells": 0,
+  "per_column_anomalies": {
+    "temp_c": {
+      "below_physical_min": 0,
+      "above_physical_max": 0,
+      "initial_missing": 268
+    },
+    "humidity_pct": {
+      "below_physical_min": 0,
+      "above_physical_max": 26,
+      "initial_missing": 300
+    },
+    "wind_speed_ms": {
+      "below_physical_min": 0,
+      "above_physical_max": 0,
+      "initial_missing": 294
+    },
+    "precip_mm": {
+      "below_physical_min": 0,
+      "above_physical_max": 0,
+      "initial_missing": 0
+    },
+    "pbl_height_m": {
+      "below_physical_min": 0,
+      "above_physical_max": 0,
+      "initial_missing": 289
+    },
+    "pm25_ugm3": {
+      "below_physical_min": 52,
+      "above_physical_max": 39,
+      "initial_missing": 272
+    },
+    "pm10_ugm3": {
+      "below_physical_min": 0,
+      "above_physical_max": 0,
+      "initial_missing": 275
+    },
+    "no2_ppb": {
+      "below_physical_min": 52,
+      "above_physical_max": 0,
+      "initial_missing": 292
+    },
+    "so2_ppb": {
+      "below_physical_min": 52,
+      "above_physical_max": 0,
+      "initial_missing": 296
+    },
+    "co_ppm": {
+      "below_physical_min": 0,
+      "above_physical_max": 0,
+      "initial_missing": 267
+    },
+    "o3_ppb": {
+      "below_physical_min": 51,
+      "above_physical_max": 26,
+      "initial_missing": 267
+    }
+  }
+}

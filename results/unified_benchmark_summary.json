@@ -1,0 +1,155 @@
+{
+  "atmosphere_cleaning_audit": {
+    "raw_rows": 13217,
+    "clean_rows": 13152,
+    "duplicates_removed": 65,
+    "negative_drift_values_repaired": 207,
+    "upper_bound_glitches_repaired": 91,
+    "cells_imputed_total": 3118,
+    "remaining_missing_cells": 0
+  },
+  "aqi_forecasting": {
+    "best_model": "GradientBoosting",
+    "residual_interval_halfwidth_90": 16.33,
+    "test_metrics_2024": {
+      "Persistence_Baseline": {
+        "mae": 14.166,
+        "rmse": 21.252,
+        "r2": 0.0971,
+        "mape_pct": 25.14,
+        "skill_vs_persistence": 0.0
+      },
+      "Ridge": {
+        "mae": 8.423,
+        "rmse": 12.244,
+        "r2": 0.7003,
+        "mape_pct": 13.96,
+        "skill_vs_persistence": 0.4239
+      },
+      "RandomForest": {
+        "mae": 7.493,
+        "rmse": 11.465,
+        "r2": 0.7372,
+        "mape_pct": 12.37,
+        "skill_vs_persistence": 0.4605
+      },
+      "GradientBoosting": {
+        "mae": 7.353,
+        "rmse": 11.226,
+        "r2": 0.748,
+        "mape_pct": 12.17,
+        "skill_vs_persistence": 0.4717
+      },
+      "HistGradientBoosting": {
+        "mae": 7.273,
+        "rmse": 11.159,
+        "r2": 0.7511,
+        "mape_pct": 11.96,
+        "skill_vs_persistence": 0.4749
+      }
+    }
+  },
+  "equipment_fault_ml": {
+    "best_model": "LogisticRegression",
+    "cv_benchmark": {
+      "LogisticRegression": {
+        "cv_accuracy_mean": 0.998,
+        "cv_accuracy_std": 0.0018,
+        "cv_f1_macro_mean": 0.998,
+        "cv_f1_macro_std": 0.0018
+      },
+      "Calibrated_RBF_SVC": {
+        "cv_accuracy_mean": 0.996,
+        "cv_accuracy_std": 0.0028,
+        "cv_f1_macro_mean": 0.996,
+        "cv_f1_macro_std": 0.0028
+      },
+      "RandomForest": {
+        "cv_accuracy_mean": 0.9964,
+        "cv_accuracy_std": 0.0015,
+        "cv_f1_macro_mean": 0.9964,
+        "cv_f1_macro_std": 0.0015
+      },
+      "ExtraTrees": {
+        "cv_accuracy_mean": 0.9976,
+        "cv_accuracy_std": 0.0015,
+        "cv_f1_macro_mean": 0.9976,
+        "cv_f1_macro_std": 0.0015
+      },
+      "HistGradientBoosting": {
+        "cv_accuracy_mean": 0.9956,
+        "cv_accuracy_std": 0.0019,
+        "cv_f1_macro_mean": 0.9956,
+        "cv_f1_macro_std": 0.0019
+      }
+    },
+    "overall_stress_accuracy": 0.9428,
+    "overall_stress_f1_macro": 0.9433,
+    "total_stress_samples": 1800,
+    "scenarios": {
+      "early_incipient_faults": {
+        "n_samples": 450,
+        "accuracy": 0.9778,
+        "f1_macro": 0.9781
+      },
+      "noisy_low_snr": {
+        "n_samples": 450,
+        "accuracy": 0.8067,
+        "f1_macro": 0.8078
+      },
+      "thermal_speed_shift": {
+        "n_samples": 450,
+        "accuracy": 0.9911,
+        "f1_macro": 0.9912
+      },
+      "partial_dropout_8pct": {
+        "n_samples": 450,
+        "accuracy": 0.9956,
+        "f1_macro": 0.9956
+      }
+    },
+    "fallback_safety_audit": {
+      "overall_shutdown_recall": 1.0,
+      "total_hazard_cases": 100,
+      "hazards": {
+        "missing_sensor_35pct": {
+          "cases": 20,
+          "safe_shutdown_triggered": 20,
+          "recall": 1.0
+        },
+        "frozen_vibration_sensor": {
+          "cases": 20,
+          "safe_shutdown_triggered": 20,
+          "recall": 1.0
+        },
+        "adc_saturation_spikes": {
+          "cases": 20,
+          "safe_shutdown_triggered": 20,
+          "recall": 1.0
+        },
+        "extreme_broadband_noise": {
+          "cases": 20,
+          "safe_shutdown_triggered": 20,
+          "recall": 1.0
+        },
+        "critical_overtemperature": {
+          "cases": 20,
+          "safe_shutdown_triggered": 20,
+          "recall": 1.0
+        }
+      }
+    }
+  },
+  "coupled_2024_simulation": {
+    "region": "Phoenix Valley",
+    "days_evaluated": 366,
+    "status_counts": {
+      "NORMAL": 321,
+      "FAULT_DETECTED": 45
+    },
+    "pearson_r_aqi_vs_motor_temp": 0.3951,
+    "pearson_r_pm25_vs_r_th": 0.9737,
+    "mean_motor_temp_clean_days_c": 53.63,
+    "mean_motor_temp_unhealthy_days_c": 62.68
+  }
+}
